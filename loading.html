@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Loading Animation</title>
+    <style>
+        /* ==================================================================
+           LOADING ANIMATION STYLES
+           ================================================================ */
+
+        /* Container: centers the loader both horizontally and vertically
+           - display: flex enables flexbox layout
+           - justify-content: center centers horizontally
+           - align-items: center centers vertically
+           - height: 100vh makes the container fill the entire viewport height
+           - background: #f0f4ff gives a soft background color */
+        .loader-container {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            height: 100vh;
+            background: #f0f4ff;
+        
+        }
+
+        /* Main spinner element: creates a circular loading indicator
+           - width/height: 60px defines the size of the circle
+           - border: 5px solid #e0e7ff creates a light gray border (the track)
+           - border-top: 5px solid #4f46e5 creates a colored top border (the spinner)
+           - border-radius: 50% makes it a perfect circle
+           - animation: spin 1s linear infinite applies the rotation animation:
+             - spin: name of the keyframes
+             - 1s: duration of one complete rotation
+             - linear: constant speed throughout
+             - infinite: loops forever */
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #e0e7ff;      /* Light track color */
+            border-top: 5px solid #4f46e5;   /* Active spinner color */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Alternative version with multiple colors for visual interest
+           - Uses different colored borders for a rainbow effect
+           - Commented out but shows how to create more colorful loaders */
+        .loader-colorful {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 5px solid transparent;
+            border-top: 5px solid #4f46e5;
+            border-right: 5px solid #00d4ff;
+            border-bottom: 5px solid #f59e0b;
+            border-left: 5px solid #ef4444;
+            animation: spin 1s linear infinite;
+        }
+
+    
+        /* Pulsing loader: combines rotation with scale effect
+           - Uses the spin animation for rotation
+           - Adds pulseScale animation for the breathing effect */
+        .loader-pulse {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #e0e7ff;
+            border-top: 5px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite, pulseScale 1.5s ease-in-out infinite;
+        }
+
+        /* Text label: optional loading text below the spinner
+           - margin-top: 20px creates space from the loader
+           - font-family: Poppins for modern typography
+           - color: #4b5563 for readable gray text
+           - font-size: 16px for comfortable reading
+           - letter-spacing: 1px adds a slight spacing effect */
+        .loading-text {
+            margin-top: 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #4b5563;
+            font-size: 16px;
+            letter-spacing: 1px;
+            animation: fadeText 1.5s ease-in-out infinite;
+        }
+
+        /* Dots animation: three dots that appear sequentially
+           - Creates the "Loading..." effect with animated dots
+           - Each dot has a different animation delay */
+        .loading-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #4f46e5;
+            border-radius: 50%;
+            animation: bounceDot 1.4s ease-in-out infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* ================================================================
+           KEYFRAME ANIMATIONS
+           ================================================================ */
+
+        /* Spin animation: rotates the element 360 degrees
+           - from: starts at 0 degrees (original position)
+           - to: ends at 360 degrees (full rotation)
+           - This creates the continuous spinning effect */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Pulse scale: creates a breathing effect
+           - 0%: normal size (scale: 1)
+           - 50%: grows slightly (scale: 1.1)
+           - 100%: returns to normal size (scale: 1) */
+        @keyframes pulseScale {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Fade text: creates a subtle blinking effect for loading text
+           - Alternates between visible and slightly transparent */
+        @keyframes fadeText {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Bounce dot: creates a bouncing effect for loading dots
+           - Translates up and down while scaling for a bouncy feel */
+        @keyframes bounceDot {
+            0%, 80%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            40% {
+                transform: translateY(-15px) scale(1.1);
+            }
+        }
+
+        .tomLoader{
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 5px solid #4b5563;
+            border-top: 5px solid #00d4ff;
+            animation: spin 1s linear infinite;
+        }
+
+        .tomTextLoader{
+            font-size: 20px;
+            animation: blinkingText 1s ease-in-out infinite;
+        }
+
+        @keyframes blinkingText {
+            0% , 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- ================================================================
+         EXAMPLE 1: Basic rotating loader
+         ================================================================ -->
+    <div class="loader-container">
+            
+            <!-- Basic spinner -->
+            <div>
+                <div class="loader"></div>
+                <p class="loading-text">Loading...</p>
+            </div>
+
+            <!-- Colorful spinner -->
+            <div>
+                <div class="loader-colorful"></div>
+                <p class="loading-text" style="margin-top: 20px;">Loading...</p>
+            </div>
+
+            <!-- Dots loading animation -->
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="loading-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <p class="loading-text" style="margin-top: 10px;">Loading...</p>
+            </div>
+    </div>
+</body>
+</html>
